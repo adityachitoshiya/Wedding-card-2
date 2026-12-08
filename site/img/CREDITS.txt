@@ -85,8 +85,9 @@ door.webm, door.m4a  (site/audio/)
   Aditya (2026-12-08; copy in "00 ASSETS/sfx/door_open_close.mp3"), cut by build/tools/sfx.py.
   Source and licence not known yet: Aditya to confirm it may be used, or swap in a CC0 creak.
 
-These four files, and ref_curtain_l/r.webp above, stay out of the public GitHub repo until Aditya clears
-them (see .gitignore). Without them the page still works: no song button, no creak, no curtains.
+These four files and ref_curtain_l/r.webp above are in the public GitHub repo and on the live site since
+2026-12-08, on Aditya's call, while the permissions are being sorted out. If one is refused, delete the
+file (and its line in data.js for the sounds): the page still works without it.
 
 ------------------------------------------------------------------
 img/m/  lighter copies of gate, door, toran, skyline and elephant (Aditya's art above) for phones,

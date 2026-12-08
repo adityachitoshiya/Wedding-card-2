@@ -5,12 +5,3 @@ build/node_modules/
 # raw sources: big files, and some are not ours to share (Pinterest references, the film song, the sound effect)
 00 ASSETS/
 00 REFERENCE*/
-
-# Licence pending (see site/img/CREDITS.txt): kept out of this public repo until Aditya clears them.
-# Delete these lines and commit the files once cleared. The page works without them.
-site/audio/song.webm
-site/audio/song.m4a
-site/audio/door.webm
-site/audio/door.m4a
-site/img/ref_curtain_l.webp
-site/img/ref_curtain_r.webp

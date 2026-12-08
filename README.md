@@ -35,8 +35,8 @@ cd build && npm ci && npm run build
 Before sending the link to guests: fill the RSVP number in `site/data.js` and set `draft: false` there (with
 `draft: true` the missing details show as yellow chips).
 
-## Not in this repo yet
+## Licences
 
-The song, the door creak and the two curtain pictures are waiting for licence approval (see
-`site/img/CREDITS.txt` and `.gitignore`). The page works without them: no song button, no creak, no curtains.
-Render builds from this repo, so the online invite has none of them until they are committed.
+The song (a film song), the door creak and the two curtain pictures are in the repo while their permissions
+are being sorted out; see `site/img/CREDITS.txt`. If one has to go, delete the file: the page works without
+it (no song button, no creak, no curtains).
