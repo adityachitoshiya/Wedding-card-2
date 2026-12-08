@@ -1,0 +1,93 @@
+Theme (2026-12-08): one look for the whole invite, midnight navy + antique gold + ivory.
+The museum pieces below are turned into gold by build/tools/gild.py; their colour cut-outs stay in
+"00 ASSETS/cutouts/web" (not served).
+
+Made for this invite by Aditya (2026-12-08): AI-generated from Aditya's own prompts in ELEMENT PROMPTS.md,
+cut out and sized by build/tools/gen_assets.py (sources in "00 ASSETS/generated").
+Aditya to confirm the image tool's terms allow use in client work before publishing.
+
+sky.webp                dusk sky behind the 3D scene
+skyline.webp            distant palace skyline
+gate.webp               palace gate (doorway cut out)
+door.webp               carved door leaf (the left leaf is its mirror)
+courtyard.webp          courtyard seen through the gate
+elephant.webp           royal elephant (studio floor turned into a soft shadow)
+toran.webp              marigold toran over the arch
+lantern.webp            sky lantern
+petals.webp             marigold and rose petals (4x2 atlas); only the marigold row is used now
+ganesh_gold.webp        Ganesh line art, recoloured gold
+event_engagement.webp,
+event_cocktail.webp,
+event_haldi.webp,
+event_varmala.webp,
+event_pheras.webp       event card paintings
+palace_night.webp       closing night palace
+
+Drawn in code (no image file): marble forecourt with navy and gold inlay, navy carpet runner, fort walls, diyas,
+brass lamp stands, glows (build/src/entrance.js); sky lanterns, event icons, card canopy (art.js).
+velvet.webp             the midnight velvet behind every section after the entrance, made from noise by
+                        build/tools/velvet.py (no source image)
+
+------------------------------------------------------------------
+Public-domain originals from Wikimedia Commons (downloaded 2026-12-08).
+
+peacock_gold.webp       gold version of peacock_wolf (build/tools/gild.py)
+  original: peacock_wolf.jpg
+  title:    J Smit nach Joseph Wolf Pavo Cristatus.jpg
+  licence:  Public domain
+  artist:   J. Smit nach Joseph Wolf (1820-1899)
+  page:     https://commons.wikimedia.org/wiki/File:J_Smit_nach_Joseph_Wolf_Pavo_Cristatus.jpg
+
+Not in the site any more (Aditya's own elephant replaced it); kept in "00 ASSETS":
+  elephant_howdah.jpg  "A decorated elephant with a howdah on its back.jpg", Company School, public domain
+  https://commons.wikimedia.org/wiki/File:A_decorated_elephant_with_a_howdah_on_its_back.jpg
+
+CC0 / public-domain originals from The Metropolitan Museum of Art, Open Access (downloaded 2026-12-08).
+
+lamp_handi.webp
+  title:   Hanging lamp (17th century, glass and gilt copper); glass tinted to look lit
+  page:    https://www.metmuseum.org/art/collection/search/208824
+
+zari_band.webp          gold-thread version of the chintz strip (build/tools/gild.py)
+  title:   Chintz strip (ca. 1700)
+  page:    https://www.metmuseum.org/art/collection/search/854579
+
+flower_dianthus_gold.webp   gold version (build/tools/gild.py)
+  title:   Botanical Painting: Dianthus (ca. 1630)
+  page:    https://www.metmuseum.org/art/collection/search/838375
+
+flower_geranium_gold.webp   gold version (build/tools/gild.py)
+  title:   Botanical Painting: Geranium (ca. 1630)
+  page:    https://www.metmuseum.org/art/collection/search/825610
+
+------------------------------------------------------------------
+LICENCE PENDING - Pinterest pin used as a placeholder (2026-12-08)
+Aditya handles the licence approval. Do NOT publish the invite
+until it is cleared or replaced with our own art.
+
+ref_curtain_l.webp,
+ref_curtain_r.webp     cut out from pin 09  https://in.pinterest.com/pin/293508100730738967/  (curtain + pillars, via rawpixel.com)
+
+Not used, on purpose: pins 01 and 07 (Disney film art), 02 and 04 (studio / stock watermarks).
+Pins 03 (wall lantern) and 06 (palace arch) were placeholders earlier; Aditya's own gate and lantern replaced them.
+
+------------------------------------------------------------------
+SOUND - permission pending (Aditya is getting the approvals)
+
+song.webm, song.m4a  (site/audio/)
+  "Vachindamma", film Geetha Govindam (2018), label Aditya Music.
+  File supplied by Aditya (2026-12-08; copy in "00 ASSETS/music/vachindamma.mp3"), made small by
+  build/tools/music.py. A film song on a public page needs the label's permission; buying the track
+  covers personal listening only. Never rip it from YouTube.
+
+door.webm, door.m4a  (site/audio/)
+  The opening creak (1.15-4.3 s) of "Big heavy door open and close sound effect.mp3", supplied by
+  Aditya (2026-12-08; copy in "00 ASSETS/sfx/door_open_close.mp3"), cut by build/tools/sfx.py.
+  Source and licence not known yet: Aditya to confirm it may be used, or swap in a CC0 creak.
+
+These four files, and ref_curtain_l/r.webp above, stay out of the public GitHub repo until Aditya clears
+them (see .gitignore). Without them the page still works: no song button, no creak, no curtains.
+
+------------------------------------------------------------------
+img/m/  lighter copies of gate, door, toran, skyline and elephant (Aditya's art above) for phones,
+        made by build/tools/phone_tex.py.

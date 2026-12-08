@@ -1,0 +1,16 @@
+{
+  "name": "muskan-yogesh-invite-build",
+  "private": true,
+  "description": "Bundles the 3D royal entrance (three + gsap) into site/js/entrance.js",
+  "scripts": {
+    "build": "esbuild src/entrance.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../site/js/entrance.js"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "lenis": "1.3.27",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

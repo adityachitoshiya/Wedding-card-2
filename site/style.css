@@ -1,0 +1,359 @@
+/* One theme for the whole invite: midnight navy + antique gold + ivory. */
+:root {
+  --night: #0a1633; --night-2: #0f1f47;            /* the one background, and a shade lighter for depth */
+  --gold: #d4a64a; --gold-l: #f3d89a; --gold-d: #a8782a;
+  --ivory: #fbf3e2; --ivory-2: #e8dcc2;            /* text on navy */
+  --ink: #18234a;                                  /* navy text on the ivory cards */
+  --foil: linear-gradient(180deg, #fff6d0 0%, #f6d47a 34%, #d39a36 54%, #f9e09a 74%, #c58a2e 100%);
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14'%3E%3Cpath d='M0 7H56M94 7H150' stroke='%23d4a64a' stroke-width='1'/%3E%3Cpath d='M75 1l6 6-6 6-6-6z' fill='%23d4a64a'/%3E%3Ccircle cx='62' cy='7' r='1.8' fill='%23d4a64a'/%3E%3Ccircle cx='88' cy='7' r='1.8' fill='%23d4a64a'/%3E%3C/svg%3E");
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+  --deva: "Tiro Devanagari Hindi", "Kohinoor Devanagari", serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* phones turned sideways keep the same type size */
+html.lenis, html.lenis body { height: auto; }                      /* smooth wheel scrolling (Lenis, js/entrance.js) */
+body { font-family: var(--serif); color: var(--ivory); background: var(--night); overflow-x: hidden;
+       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+/* side padding never smaller than the notch / rounded corners of a phone held sideways */
+.col { position: relative; z-index: 2; max-width: 520px; margin: 0 auto; text-align: center;
+  padding: 0 max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left)); }
+
+/* midnight velvet behind all the sections: one seamless tile (build/tools/velvet.py) on their shared parent, so it runs
+   on unbroken from section to section. A plain picture: nothing for a phone to re-blend while it scrolls. */
+.velvet { background: var(--night) url(img/velvet.webp) 0 0 / 1024px 1024px repeat; }
+/* each section lifts a little lighter in its middle, clear at both ends so they join without an edge */
+.tex { position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(15, 31, 71, 0), rgba(24, 44, 100, .22) 50%, rgba(15, 31, 71, 0)); }
+
+/* gold foil on the headings: a metal gradient clipped to the letters */
+.big-name, .sec-title, .day-head .date, .venue-name, .mono {
+  background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+/* section titles: one gradient per line (they can wrap), and a gold rule with a diamond under them */
+.sec-title { font-family: var(--caps); font-weight: 500; font-size: clamp(24px, 8vw, 40px); letter-spacing: .08em; text-align: center;
+  line-height: 1.25; background-size: 100% 1.25em; }
+.sec-title::after { content: ""; display: block; width: 150px; height: 14px; margin: 16px auto 0; background: var(--orn) center / contain no-repeat; }
+
+/* ---------- 0. tap to open (shown first on every visit; main.js) ---------- */
+/* The invitation is a pair of studded navy-and-gold palace doors with a gold seal across them. A tap starts the song,
+   the doors swing open towards you with a creak onto warm light, and the view walks through them into the royal
+   entrance. Only transform and opacity move, so it stays smooth on a phone. The page behind stays still meanwhile. */
+html { scrollbar-gutter: stable; }                 /* no sideways jump when the page behind is let go */
+html.gated, html.gated body { overflow: hidden; }
+.gate { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  text-align: center; overflow: hidden; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none;
+  background: radial-gradient(ellipse 75% 46% at 50% 56%, rgba(212, 166, 74, .17), rgba(212, 166, 74, 0) 70%),
+    radial-gradient(ellipse 95% 85% at 50% 50%, rgba(3, 8, 24, 0) 55%, rgba(3, 8, 24, .65)),
+    var(--night) url(img/velvet.webp) 50% 50% / 1024px 1024px; }
+html:not(.gated) .gate { pointer-events: none; }
+/* the words fade in once their font is there (main.js), and out the moment the doors start to move */
+.gate-txt { position: relative; transition: opacity .8s ease; }
+.gate:not(.ready) .gate-txt { opacity: 0; }
+.gate.opening .gate-txt { opacity: 0; transition-duration: .35s; }
+.gate-kicker { font-family: var(--caps); font-size: 11px; letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; color: var(--gold-l); }
+.gate-names { margin-top: 10px; font-family: var(--caps); font-weight: 500; font-size: clamp(26px, 8.6vw, 44px); letter-spacing: .05em;
+  line-height: 1.15; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45)); }
+.gate-names i { font-family: var(--serif); font-weight: 400; margin: 0 .28em; }
+.gate-date { margin-top: 4px; font-style: italic; font-size: 18px; color: var(--ivory-2); }
+.gate-tap { font-family: var(--caps); font-size: 12px; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; color: var(--ivory); }
+.gate-tap span { display: inline-block; animation: gtap 2.4s ease-in-out infinite; }
+@keyframes gtap { 50% { opacity: .35; } }
+
+/* the doors: about two thirds of a phone's width, smaller on short screens; 3D seen from 800px away */
+.gate-card { --cw: min(62vw, 290px); --cw: min(62vw, 290px, 38svh); --seal: calc(var(--cw) * .27);
+  position: relative; flex: none; width: var(--cw); height: calc(var(--cw) * 1.42); margin: 30px 0 28px; padding: 0;
+  border: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 800px; }
+.gate-card:focus { outline: none; }
+.gate-card:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 14px; border-radius: 14px; }
+.gate-card span { position: absolute; display: block; }
+.gc-float, .gc-3d, .gc-leaf { transform-style: preserve-3d; }
+.gc-float, .gc-3d { inset: 0; }
+.gc-float { animation: gfloat 6s ease-in-out infinite; }       /* a slow sway while waiting, to show they are solid */
+@keyframes gfloat { 0%, 100% { transform: translateY(0) rotateX(4deg) rotateY(-7deg); } 50% { transform: translateY(-9px) rotateX(-2deg) rotateY(7deg); } }
+/* the doorway: a gold frame, warm light behind the doors (a thin line of it shows where they meet), a glow around */
+.gc-glow { inset: -40% -70%; border-radius: 50%; opacity: 0; transform: translateZ(-6px);
+  background: radial-gradient(closest-side, rgba(255, 214, 140, .6), rgba(255, 176, 80, .18) 55%, rgba(255, 160, 70, 0)); }
+.gc-frame { inset: -9px; border-radius: 50% 50% 10px 10px / 33% 33% 10px 10px; transform: translateZ(-3px); background: #081330;
+  box-shadow: inset 0 0 0 1.5px var(--gold-l), inset 0 0 0 5px #081330, inset 0 0 0 6px rgba(212, 166, 74, .65),
+    0 30px 60px rgba(0, 0, 0, .6), 0 0 50px rgba(212, 166, 74, .14); }
+.gc-light { inset: 0; border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px; transform: translateZ(-1px);
+  background: radial-gradient(ellipse 75% 60% at 50% 60%, #fffbf0 0%, #ffeab8 30%, #f3c06a 66%, #c98a3c 100%); }
+/* each door hangs on its outer edge; together their tops make the arch. Front: navy with brass studs, a carved jaali
+   panel and half of the seal. Back: the ivory lining, seen once a door has swung past side-on. */
+.gc-leaf { top: 0; bottom: 0; width: calc(50% - 1px); }
+.gc-l { left: 0; transform-origin: 0 50%; }
+.gc-r { right: 0; transform-origin: 100% 50%; }
+.gc-face { inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.gc-l .gc-front, .gc-r .gc-back { border-radius: 100% 0 0 8px / 34% 0 0 8px; clip-path: inset(0 round 100% 0 0 8px / 34% 0 0 8px); }
+.gc-r .gc-front, .gc-l .gc-back { border-radius: 0 100% 8px 0 / 0 34% 8px 0; clip-path: inset(0 round 0 100% 8px 0 / 0 34% 8px 0); }
+.gc-front { background: radial-gradient(circle, #f0cd78 0 1.2px, rgba(240, 205, 120, 0) 1.9px) 50% 0 / 14px 14px,
+    linear-gradient(160deg, #213b80, #12265c 45%, #0a1636);
+  box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 5px rgba(10, 22, 51, .92), inset 0 0 0 6px rgba(243, 216, 154, .55),
+    inset 0 0 28px rgba(0, 0, 0, .5); }
+.gc-panel { inset: 19% 17% 13%; border-radius: 50% 50% 4px 4px / 20% 20% 4px 4px;
+  background: repeating-linear-gradient(45deg, rgba(243, 216, 154, .3) 0 1px, rgba(243, 216, 154, 0) 1px 9px),
+    repeating-linear-gradient(-45deg, rgba(243, 216, 154, .3) 0 1px, rgba(243, 216, 154, 0) 1px 9px), #0b1a44;
+  box-shadow: 0 0 0 1px rgba(243, 216, 154, .7), 0 0 0 4px rgba(10, 22, 51, .9), 0 0 0 5px rgba(212, 166, 74, .45), inset 0 0 14px rgba(0, 0, 0, .6); }
+.gc-seal { top: 44%; width: var(--seal); height: var(--seal); margin-top: calc(var(--seal) / -2); }
+.gc-l .gc-seal { right: calc(-1px - var(--seal) / 2); }
+.gc-r .gc-seal { left: calc(-1px - var(--seal) / 2); }
+.gc-seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gc-shade { inset: 0; background: #040a1e; opacity: 0; }       /* a door turning away from the light darkens */
+.gc-back { transform: rotateY(180deg);
+  background: radial-gradient(circle, rgba(196, 140, 52, .45) 0 1.1px, rgba(196, 140, 52, 0) 1.7px) 0 0 / 11px 11px,
+    linear-gradient(180deg, #fdf6e6, #f1dfb6);
+  box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 6px #fbf1da, inset 0 0 0 7px rgba(196, 140, 52, .6), inset 0 0 22px rgba(150, 100, 30, .3); }
+/* a soft ring keeps calling from the seal until it is tapped */
+.gc-ping { left: 50%; top: 44%; width: var(--seal); height: var(--seal); margin: calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);
+  border-radius: 50%; border: 1.5px solid var(--gold-l); opacity: 0; animation: gping 2.4s ease-out .6s infinite; }
+@keyframes gping { 0% { transform: translateZ(2px) scale(1); opacity: .9; } 75%, 100% { transform: translateZ(2px) scale(1.75); opacity: 0; } }
+.gate.opening .gc-ping { display: none; }
+/* gold dust drifting up (main.js makes the specks) */
+.gate-dust { position: absolute; inset: 0; pointer-events: none; }
+.gate-dust i { position: absolute; left: var(--x); bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff5cf, rgba(243, 216, 154, .6) 40%, rgba(243, 216, 154, 0) 70%);
+  animation: gdust var(--d) linear var(--dl) infinite; }
+@keyframes gdust { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15%, 75% { opacity: var(--o); }
+  100% { transform: translate3d(var(--dx), -105vh, 0); opacity: 0; } }
+@media (max-height: 540px) {                         /* phones held sideways */
+  .gate-date { display: none; }
+  .gate-names { margin-top: 6px; font-size: clamp(22px, 6.5vh, 32px); }
+  .gate-card { margin: 16px 0 14px; }
+}
+
+/* ---------- royal entrance (3D, sticky; js/entrance.js) ---------- */
+/* Six screens tall: the walk-in takes the first four (scrolled past a screen-tall stage); over the fifth the velvet
+   rises over the courtyard (main.velvet below), so the scene runs straight into the invitation, no empty screen. */
+.entrance { position: relative; height: 600vh; background: var(--night); }
+/* The stage is as tall as the screen with the phone's address bar hidden (lvh), so the scene never leaves a gap when the
+   bar slides away, and the canvas never has to be resized (and redrawn) while scrolling. Text near the bottom is lifted
+   by the bar's height (100lvh - 100svh) so it is never under the bar. */
+.ent-stick { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden;   /* the dusk sky, until the 3D scene paints */
+  background: linear-gradient(180deg, #001c55 0%, #1d3a86 30%, #7d4a78 52%, #d0642a 70%, #e08a45 76%, #c98f55 76.3%, #b97f48 100%); }
+/* the scene fades in once the pictures of its first view have arrived (js/entrance.js); the CSS dusk stands in */
+#ent3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; }
+#ent3d.on { opacity: 1; }
+/* still picture when WebGL is missing */
+.ent-still { display: none; }
+html.no-3d .ent-still { display: block; position: absolute; left: 50%; bottom: 0;   /* the gate in the lower half, under the names */
+  height: min(42svh, 75vw); width: calc(min(42svh, 75vw) * 1448 / 1080);
+  transform: translateX(-50%); background: url(img/gate.webp) 50% 100% / contain no-repeat; }
+html.no-3d .entrance, html.still .entrance, html.no-3d .ent-stick, html.still .ent-stick { height: 100svh; }
+html.no-3d .ent-step, html.still .ent-step, html.no-3d .ent-fade, html.still .ent-fade { display: none; }
+
+.ent-hero { position: absolute; z-index: 5; left: 0; right: 0; top: 10%; text-align: center;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  text-shadow: 0 2px 18px rgba(10,30,80,.6); }
+.bless-art { display: block; height: clamp(40px, 8.5svh, 86px); width: auto; margin: 0 auto 10px;
+  filter: drop-shadow(0 2px 10px rgba(5, 15, 50, .7)); }
+.blessing { font-family: var(--deva); font-size: 15px; letter-spacing: .04em; color: var(--gold-l); opacity: .95; margin-bottom: 18px; }
+.names { font-family: var(--caps); font-weight: 500; line-height: 1.02; color: var(--ivory); }
+/* gold foil (text-shadow would show through the clipped letters, so the shadow is a filter) */
+.names span { display: block; font-size: clamp(34px, min(13vw, 11.5svh), 92px); letter-spacing: .06em;   /* short screens too */
+  background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+  filter: drop-shadow(0 2px 12px rgba(5, 15, 50, .7)); }
+.names small { display: block; font-size: 13px; letter-spacing: .6em; margin: 8px 0 6px; padding-left: .6em; color: var(--gold-l); }
+.hero-date { margin-top: 26px; font-family: var(--caps); font-size: 15px; letter-spacing: .22em; color: var(--ivory); }
+.hero-venue { margin-top: 8px; font-style: italic; font-size: 19px; color: var(--ivory-2); }
+.hero-date, .hero-venue { text-shadow: 0 1px 3px rgba(45, 15, 5, .75), 0 2px 16px rgba(45, 15, 5, .6); }  /* over the orange dusk */
+/* narrow phones (360 px and less): the date line kept clear of the curtains' pillar tops on either side */
+@media (max-width: 374px) { .hero-date { font-size: 13.5px; letter-spacing: .14em; } }
+
+.ent-step { position: absolute; z-index: 5; top: 11%; left: 0; right: 0; text-align: center; padding: 0 24px; opacity: 0;
+  color: var(--ivory); text-shadow: 0 2px 16px rgba(10,30,80,.65); pointer-events: none; }
+.ent-step p { font-family: var(--caps); font-size: 12px; letter-spacing: .42em; color: var(--gold-l); }
+.ent-step h2 { font-family: var(--caps); font-weight: 500; font-size: clamp(32px, 9.5vw, 54px); letter-spacing: .06em; margin-top: 10px; }
+.ent-step em { display: block; font-size: 21px; margin-top: 8px; color: var(--ivory-2); }
+@media (min-aspect-ratio: 1/1) {               /* wide screens: the gate fills the top, so the line sits on the carpet */
+  .ent-step { top: auto; bottom: 8%; bottom: calc(100lvh - 100svh + 8svh); text-shadow: 0 2px 14px rgba(60,25,5,.85); }
+  .ent-hero { top: 7%; }
+}
+/* phones held sideways and other short screens: tighter hero so the names stay clear of the gate */
+@media (max-height: 520px) {
+  .ent-hero { top: 4%; }
+  .bless-art { margin-bottom: 4px; }
+  .blessing { margin-bottom: 6px; }
+  .names small { margin: 4px 0 2px; }
+  .hero-date { margin-top: 10px; }
+  .hero-venue { margin-top: 2px; }
+  .ent-step h2 { font-size: clamp(26px, 9svh, 40px); }
+}
+
+.ent-cue { position: absolute; z-index: 5; bottom: 7%; bottom: calc(100lvh - 100svh + 7svh); left: 0; right: 0; text-align: center;
+  font-family: var(--caps); font-size: 11px; letter-spacing: .3em; color: var(--ivory); text-shadow: 0 1px 8px rgba(10,30,80,.8); }
+.ent-cue i { display: block; width: 10px; height: 10px; margin: 8px auto 0; border-right: 1.5px solid var(--ivory); border-bottom: 1.5px solid var(--ivory);
+  transform: rotate(45deg); animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translateY(6px) rotate(45deg); } }
+.ent-fade { position: absolute; z-index: 6; inset: 0; background: var(--night); opacity: 0; pointer-events: none; }  /* dims as the velvet comes */
+
+/* the velvet slides up over the last screen of the entrance; its top edge is feathered (the same velvet, fading in
+   over 180px, lined up with the tile below so no seam shows) */
+main.velvet { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100lvh; }
+main.velvet::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 180px; pointer-events: none;
+  background: var(--night) url(img/velvet.webp) 0 180px / 1024px 1024px repeat;
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0), #000); mask-image: linear-gradient(rgba(0, 0, 0, 0), #000); }
+html.no-3d main.velvet, html.still main.velvet { margin-top: 0; }
+html.no-3d main.velvet::before, html.still main.velvet::before { display: none; }
+
+/* sky lanterns drawn with HTML (closing night scene) */
+.lanterns { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.lantern { position: absolute; left: var(--x); bottom: -18%; width: var(--w); aspect-ratio: 60/84;
+  animation: rise var(--dur) linear var(--delay) infinite; opacity: var(--o); filter: blur(var(--b)); will-change: transform; }
+.lantern .sway { width: 100%; height: 100%; animation: sway calc(var(--dur) / 5) ease-in-out var(--delay) infinite alternate; }
+.lantern .halo { position: absolute; inset: -60% -70%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,190,80,.55), rgba(255,150,40,.18) 55%, transparent); }
+.lantern svg { position: relative; width: 100%; height: 100%; display: block; }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(calc(-100svh - 140%)); } }
+@keyframes sway { from { transform: translateX(-10px) rotate(-4deg); } to { transform: translateX(10px) rotate(4deg); } }
+/* phones: no blur on the far lanterns (a blurred moving layer is costly every frame); all of them rest while off screen */
+@media (pointer: coarse) { .lantern { filter: none; } }
+.night.off .lantern, .night.off .lantern .sway { animation-play-state: paused; }
+
+/* ---------- invite ---------- */
+.invite { padding: 170px 0 90px; overflow: hidden; }
+/* glass hanging lamp (Met CC0), lit from inside */
+.wl { position: absolute; top: 0; width: 74px; z-index: 1; }
+.wl-l { left: max(16px, env(safe-area-inset-left)); } .wl-r { right: max(16px, env(safe-area-inset-right)); }
+@media (max-width: 359px) { .wl { width: 60px; } }
+.wl-swing { transform-origin: 50% 0; animation: wl 3.4s ease-in-out infinite alternate; }
+.wl-r .wl-swing { animation-delay: -1.7s; }
+.wl-swing i { display: block; width: 2px; height: 58px; margin: 0 auto; background: repeating-linear-gradient(#e0ad4a 0 5px, #8a6420 5px 7px); }
+.wl-swing img { display: block; width: 100%; height: auto; margin-top: -2px;
+  filter: drop-shadow(0 0 12px rgba(255, 200, 100, .85)) drop-shadow(0 0 34px rgba(255, 170, 70, .5)); }
+@keyframes wl { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.ganesh-art { display: block; width: 116px; height: auto; margin: 0 auto 14px; }
+.ganesh { font-family: var(--deva); font-size: 18px; color: var(--gold-l); margin-bottom: 26px; }
+.host { font-family: var(--caps); font-size: 19px; letter-spacing: .12em; color: var(--ivory); }
+.lead { font-size: 21px; line-height: 1.45; color: var(--ivory-2); margin: 12px auto 0; max-width: 420px; }
+.big-name { font-family: var(--caps); font-weight: 500; font-size: clamp(46px, 14vw, 78px); letter-spacing: .05em;
+  margin-top: 26px; line-height: 1.1; }
+.amp { font-style: italic; font-size: 24px; color: var(--gold-l); margin-top: 10px; }
+.big-name + .amp + .big-name { margin-top: 8px; }
+.parents { font-size: 18px; font-style: italic; color: var(--ivory-2); margin-top: 12px; }
+/* zari: the Met chintz strip turned into gold thread (build/tools/gild.py) */
+/* gold zari thread on a see-through ground, centred, its ends fading into the velvet (no box, no seam) */
+.band { margin: 34px -28px 26px; height: 46px; background: url(img/zari_band.webp) 50% 50% / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.elephant-pair { display: flex; justify-content: space-between; align-items: flex-end; margin: 34px -10px 0; }
+.elephant-pair img { width: 44%; height: auto; }
+.elephant-pair .ep-l { transform: scaleX(-1); }
+
+/* ---------- events ---------- */
+.events { padding: 40px 0 110px; }
+.events .sec-title { padding: 0 18px; }
+.days { max-width: 560px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
+.day-head { margin: 56px 0 22px; text-align: center; }
+.day-head .lbl { font-family: var(--caps); font-size: 13px; letter-spacing: .4em; color: var(--gold); }
+.day-head .date { font-family: var(--caps); font-size: clamp(27px, 9vw, 34px); letter-spacing: .06em; margin-top: 6px; }
+.card { position: relative; background: var(--ivory); color: var(--ink); text-align: center; margin: 0 auto 30px; max-width: 400px;
+  border-radius: 200px 200px 16px 16px / 130px 130px 16px 16px; padding: 120px 24px 34px; overflow: hidden;
+  box-shadow: 0 0 0 4px var(--ivory), 0 0 0 7px var(--gold), 0 18px 40px rgba(0, 0, 0, .35); }
+.card .canopy-svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; }  /* strings sway in art.js */
+.ev-icon { width: 64px; height: 64px; color: var(--gold-d); margin: 0 auto 10px; display: block; }
+/* cards with a painting: the card's arch frames it like a jharokha window */
+.card.has-art { padding: 0 0 30px; }
+.card .ev-art { display: block; width: 100%; height: auto; }
+.card.has-art h3 { margin: 20px 18px 0; }
+.card h3 { font-family: var(--caps); font-weight: 600; font-size: 25px; letter-spacing: .08em; color: var(--ink); }
+.card .time { font-size: 21px; margin-top: 6px; color: #2a3560; }
+.card .note { font-style: italic; font-size: 17px; color: #5c6585; margin-top: 2px; }
+.card .venue-mini { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-d); margin-top: 12px; font-family: var(--caps); }
+
+/* ---------- venue ---------- */
+.venue { padding: 100px 0 0; overflow: hidden; }
+.venue-name { font-family: var(--caps); font-size: clamp(30px, 9vw, 46px); letter-spacing: .05em; margin-top: 18px; line-height: 1.2; }
+.venue-city { font-style: italic; font-size: 22px; color: var(--ivory-2); margin-top: 4px; }
+.btn { display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 999px; font-family: var(--caps); font-size: 14px;
+  font-weight: 600; letter-spacing: .18em; text-decoration: none; color: var(--night); background: var(--foil);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 246, 208, .55); }
+.procession { position: relative; height: 400px; margin-top: 40px; }
+/* a gold horizon the elephant walks along: a lit line over a shadowed floor that fades into the velvet below
+   (it ends see-through, so the velvet's grain runs on without an edge) */
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; border-top: 1px solid rgba(243, 216, 154, .75);
+  background: linear-gradient(180deg, #050b20, rgba(10, 22, 51, 0)); box-shadow: 0 -8px 22px -10px rgba(212, 166, 74, .5); }
+.elephant-wrap { position: absolute; z-index: 2; bottom: 56px; left: 100%; width: min(50vw, 260px); will-change: transform; }
+.elephant-wrap img { width: 100%; height: auto; display: block; animation: bob 1.1s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-5px) rotate(.6deg); } }
+.peacock-wrap { position: absolute; bottom: 62px; right: -4%; width: min(46vw, 240px); z-index: 1; }
+.peacock-wrap img { width: 100%; height: auto; display: block; }
+
+/* ---------- rsvp ---------- */
+/* Mughal botanical studies (Met CC0) in gold, growing up from the bottom corners. Until the screen is wide enough to
+   keep them beside the text (1100px), they grow in a strip of their own below it (--fh tall), so they never cover it. */
+.rsvp { --fh: clamp(190px, 46vw, 290px); padding: 100px 0 calc(var(--fh) + 30px); overflow: hidden; }
+.flower { position: absolute; bottom: -4px; height: var(--fh); width: auto; z-index: 1; pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(212, 166, 74, .18)); }
+@media (pointer: coarse) { .flower { filter: none; } }    /* they drift while scrolling; a glow filter would be redrawn each frame */
+.fl-l { left: -4%; } .fl-r { right: -4%; }
+@media (min-width: 1100px) { .rsvp { --fh: 320px; padding-bottom: 140px; } .fl-l { left: 4%; } .fl-r { right: 4%; } }
+.rsvp-line { font-size: 22px; margin-top: 18px; color: var(--ivory); }
+/* "Any queries?": a quieter second button in a gold outline, under a short gold rule */
+.ask { margin-top: 44px; }
+.ask::before { content: ""; display: block; width: 72px; height: 1px; margin: 0 auto 24px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.ask-title { font-family: var(--caps); font-size: 13px; letter-spacing: .3em; color: var(--gold-l); }
+.btn-line { margin-top: 14px; padding: 12px 26px; background: none; color: var(--gold-l); box-shadow: inset 0 0 0 1px rgba(243, 216, 154, .7); }
+@media (hover: hover) { .btn-line:hover { background: rgba(243, 216, 154, .08); } }
+
+/* ---------- night ---------- */
+.night { position: relative; min-height: 115svh; overflow: hidden; padding-top: 110px; }
+/* starts see-through, so the RSVP section's velvet runs on and darkens into the night sky: no edge between them */
+.night-sky { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 22, 51, 0) 0%, #050d24 18%, var(--night) 55%, var(--night-2) 100%); }
+.close-text { z-index: 3; }
+.close-text .lead { color: var(--ivory-2); margin-top: 22px; }
+.mono { font-family: var(--caps); font-size: 22px; letter-spacing: .2em; margin-top: 30px; }
+/* the lit palace at night (Aditya's art) fills the lower part, its own sky melting into ours; the closing words sit
+   above it on plain night sky. 40px spare at the bottom for the parallax drift. */
+.night-bg { position: absolute; left: 0; bottom: -40px; width: 100%; height: calc(74% + 40px); object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+.night-shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(4,10,32,0) 0%, rgba(4,10,32,.55) 14%, rgba(4,10,32,.25) 35%, rgba(4,10,32,0) 55%); }
+
+/* ---------- reveal on scroll ---------- */
+/* hidden only once js/entrance.js has started GSAP (html.motion); without it everything simply shows */
+html.motion .rv { opacity: 0; transform: translateY(26px); }
+@media (pointer: fine) { html.motion .rv { filter: blur(6px); } }   /* the soft blur-in only on computers; phones just fade up */
+
+/* draft chips for details we still need */
+.todo { display: inline-block; padding: 0 .45em; border-radius: 6px; background: #ffe45c; color: #3a2a00; font-family: var(--serif);
+  font-style: normal; letter-spacing: 0; text-shadow: none; font-size: .8em; border: 1.5px dashed #a37b00; }
+
+/* ---------- music button ---------- */
+/* a round gold sound button in the bottom-left corner: a speaker with a cross while the song is off, a moving sound
+   wave while it plays. Until the song has played once a soft ring pulses round it. Only transform and opacity move. */
+.music { position: fixed; z-index: 50; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(243, 216, 154, .75); background: rgba(10, 22, 51, .72); color: var(--gold-l);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.music[hidden] { display: none; }
+.music:disabled { cursor: default; }
+.music:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
+@media (hover: hover) { .music:not(:disabled):hover { background: rgba(10, 22, 51, .9); } }
+.music svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.music .cone { fill: currentColor; }
+.music .eqw { display: none; align-items: center; gap: 3px; height: 20px; }
+.music.on svg { display: none; }
+.music.on .eqw { display: flex; }
+.music .eqw i { width: 2.5px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(.3); }
+.music .eqw i:nth-child(2), .music .eqw i:nth-child(4) { transform: scaleY(.65); }
+.music .eqw i:nth-child(3) { transform: scaleY(.9); }
+.music.on .eqw i { animation: wave .9s ease-in-out infinite alternate; }
+.music.on .eqw i:nth-child(1) { animation-duration: .8s; animation-delay: -.3s; }
+.music.on .eqw i:nth-child(2) { animation-duration: 1.05s; animation-delay: -.6s; }
+.music.on .eqw i:nth-child(3) { animation-duration: .7s; }
+.music.on .eqw i:nth-child(4) { animation-duration: .95s; animation-delay: -.45s; }
+.music.on .eqw i:nth-child(5) { animation-duration: 1.15s; animation-delay: -.15s; }
+@keyframes wave { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+.music::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-l); opacity: 0; pointer-events: none; }
+.music:not(.played)::after { animation: call 2.6s ease-out infinite; }
+@keyframes call { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+.music .todo { position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; white-space: nowrap; font-size: 13px; }   /* draft: no song yet */
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern, .lantern .sway, .wl-swing, .elephant-wrap img, .ent-cue i, .music::after, .music .eqw i,
+  .gc-float, .gc-ping, .gate-dust i, .gate-tap span { animation: none !important; }
+  .elephant-wrap { left: 6%; }
+}

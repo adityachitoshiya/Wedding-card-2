@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="gated">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muskan &amp; Yogesh · Wedding Invitation</title>
+<meta name="description" content="You are invited to the wedding celebrations of Muskan & Yogesh at Wildrose Resort, Pushkar.">
+<meta name="theme-color" content="#0a1633">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the fonts load beside the page instead of holding it up (on a slow network the words show in Georgia first and
+     change when the fonts arrive). Only the weights in use; the Devanagari font comes from main.js, cut to the
+     letters of the blessing line. -->
+<link id="gfonts" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;1,400&amp;display=swap">
+<style>.gate { display: none; } html.gated, html.gated body { overflow: visible; }</style></noscript>
+</head>
+<body>
+<!-- 0. Tap to open: the invitation as a pair of studded palace doors with a gold seal across them, on every visit.
+     The tap starts the song (browsers allow sound only after a tap), the doors swing open with a creak onto warm
+     light, and the view walks through them into the royal entrance. main.js runs it. -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateNames">
+  <div class="gate-dust" aria-hidden="true"></div>
+  <div class="gate-txt">
+    <p class="gate-kicker">The wedding of</p>
+    <p class="gate-names" id="gateNames"><span data-f="bride.first"></span><i>&amp;</i><span data-f="groom.first"></span></p>
+    <p class="gate-date" data-f="dateShort"></p>
+  </div>
+  <button class="gate-card" type="button" aria-label="Open the invitation">
+    <span class="gc-float"><span class="gc-3d">
+      <span class="gc-glow"></span>
+      <span class="gc-frame"></span>
+      <span class="gc-light"></span>
+      <span class="gc-leaf gc-l"><span class="gc-face gc-front"><span class="gc-panel"></span><span class="gc-seal"></span><span class="gc-shade"></span></span><span class="gc-face gc-back"></span></span>
+      <span class="gc-leaf gc-r"><span class="gc-face gc-front"><span class="gc-panel"></span><span class="gc-seal"></span><span class="gc-shade"></span></span><span class="gc-face gc-back"></span></span>
+      <span class="gc-ping"></span>
+    </span></span>
+  </button>
+  <p class="gate-txt gate-tap"><span>Tap to open</span></p>
+</div>
+
+<div id="art-defs"></div>
+<!-- background song (data.js "music"): a round sound on/off button in the bottom-left corner; main.js shows it -->
+<button class="music" type="button" aria-label="Music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M3.5 9.5h3.6L11.5 6v12l-4.4-3.5H3.5z"/><path class="x" d="M15.2 9.6l4.8 4.8m0-4.8l-4.8 4.8"/></svg><span class="eqw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+
+<!-- 1-2. Royal entrance: a 3D scene (Three.js) you walk through by scrolling (GSAP ScrollTrigger) -->
+<section class="entrance" id="entrance">
+  <div class="ent-stick">
+    <canvas id="ent3d" aria-hidden="true"></canvas>
+    <div class="ent-still" aria-hidden="true"></div>
+    <div class="ent-hero">
+      <img class="bless-art" data-art="blessingArt" alt="" decoding="async">
+      <p class="blessing" data-f="blessing"></p>
+      <h1 class="names">
+        <span data-f="bride.first"></span>
+        <small>weds</small>
+        <span data-f="groom.first"></span>
+      </h1>
+      <p class="hero-date"><span data-f="dateShort"></span></p>
+      <p class="hero-venue"><span data-f="venue.name"></span> · <span data-f="venue.cityShort"></span></p>
+    </div>
+    <div class="ent-step"><p>You are invited</p><h2>Step Inside</h2><em>the celebrations await</em></div>
+    <div class="ent-cue"><span>Scroll to enter</span><i></i></div>
+    <div class="ent-fade"></div>
+  </div>
+</section>
+
+<!-- 3-7. Everything after the entrance sits on one continuous midnight velvet -->
+<main class="velvet">
+
+<!-- 3. Invitation -->
+<section class="invite tex" id="invite">
+  <div class="wl wl-l" aria-hidden="true"><div class="wl-swing"><i></i><img src="img/lamp_handi.webp" alt=""></div></div>
+  <div class="wl wl-r" aria-hidden="true"><div class="wl-swing"><i></i><img src="img/lamp_handi.webp" alt=""></div></div>
+  <div class="col reveal-group">
+    <img class="ganesh-art rv" data-art="blessingArt" alt="" loading="lazy" decoding="async">
+    <p class="ganesh rv" data-f="blessing"></p>
+    <p class="host rv" data-f="hostLine"></p>
+    <p class="lead rv" data-f="inviteLine"></p>
+    <h2 class="big-name rv"><span data-f="groom.first"></span></h2>
+    <p class="amp rv">with</p>
+    <h2 class="big-name rv"><span data-f="bride.first"></span></h2>
+    <p class="parents rv">daughter of <span data-f="bride.parents"></span></p>
+    <div class="band rv"></div>
+    <p class="lead rv">on <span data-f="dateLong"></span><br>at <span data-f="venue.name"></span>, <span data-f="venue.city"></span></p>
+    <div class="elephant-pair rv" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 4. Events -->
+<section class="events tex" id="events">
+  <h2 class="sec-title rv">The Celebrations</h2>
+  <div class="days"></div>
+</section>
+
+<!-- 5. Venue -->
+<section class="venue tex" id="venue">
+  <div class="col">
+    <h2 class="sec-title rv">The Venue</h2>
+    <p class="venue-name rv" data-f="venue.name"></p>
+    <p class="venue-city rv" data-f="venue.city"></p>
+    <a class="btn rv" id="mapBtn" target="_blank" rel="noopener noreferrer">See the route</a>
+  </div>
+  <div class="procession">
+    <div class="ground"></div>
+    <div class="peacock-wrap"></div>
+    <div class="elephant-wrap"></div>
+  </div>
+</section>
+
+<!-- 6. RSVP -->
+<section class="rsvp tex" id="rsvp">
+  <img class="flower fl-l" src="img/flower_dianthus_gold.webp" alt="" loading="lazy" decoding="async">
+  <img class="flower fl-r" src="img/flower_geranium_gold.webp" alt="" loading="lazy" decoding="async">
+  <div class="col">
+    <h2 class="sec-title rv">Kindly Respond</h2>
+    <p class="lead rv">Your presence will make our celebration complete.</p>
+    <p class="rv rsvp-line"><span data-f="rsvp.name"></span></p>
+    <a class="btn rv" id="rsvpBtn" target="_blank" rel="noopener noreferrer">RSVP on WhatsApp</a>
+    <div class="ask rv">
+      <p class="ask-title">Any queries?</p>
+      <a class="btn btn-line" id="askBtn" target="_blank" rel="noopener noreferrer">Send a message</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Night close -->
+<section class="night" id="close">
+  <div class="night-sky"></div>
+  <img class="night-bg" src="img/palace_night.webp" alt="" loading="lazy" decoding="async">
+  <div class="night-shade"></div>
+  <div class="lanterns" data-count="22"></div>
+  <div class="col close-text">
+    <h2 class="sec-title rv" data-f="closing"></h2>
+    <p class="lead rv">With love,<br><span data-f="families"></span></p>
+    <p class="mono rv"><span data-f="bride.first"></span> &amp; <span data-f="groom.first"></span></p>
+  </div>
+</section>
+
+</main>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="main.js"></script>
+<script src="js/entrance.js"></script>
+</body>
+</html>
