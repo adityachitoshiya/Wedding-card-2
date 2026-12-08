@@ -7,6 +7,10 @@
   const D = window.INVITE, A = window.ART;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Milestones for the Varaha Studio admin (its tracker script, last in index.html, counts opens, phones, time on screen
+  // and taps; no names, numbers or exact places). Taps made before that script arrives wait in window.varahaQ.
+  const track = name => window.varaha ? window.varaha.track(name)
+    : (window.varahaQ = window.varahaQ || []).push([name, "", performance.now()]);
 
   // The 3D entrance's pictures (js/entrance.js asks for them through invitePic). Phones and tablets get the lighter
   // copies in img/m/ (build/tools/phone_tex.py). The first view's pictures start downloading now, while the guest is
@@ -98,6 +102,8 @@
 
   // ---------- links ----------
   $("#mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.venue.mapQuery);
+  $("#mapBtn").dataset.track = "location";             // the tracker does not know this maps address by itself
+  $("#rsvpBtn").addEventListener("click", () => { if ($("#rsvpBtn").href) track("rsvp"); });   // the WhatsApp tap counts too
   const phone = (D.rsvp.phone || "").replace(/\D/g, "");
   if (phone) {                                        // a reply ready for the guest to fill in
     const msg = `Hi! RSVP for ${D.bride.first} & ${D.groom.first}'s wedding ` +
@@ -171,7 +177,9 @@
       start();
     }
     gestures.forEach(t => addEventListener(t, first, { capture: true, passive: true }));
-    btn.addEventListener("click", () => { if (song.paused) start(); else { wanted = false; quiet = true; song.pause(); } });
+    btn.addEventListener("click", () => {
+      if (song.paused) { start(); track("music_on"); } else { wanted = false; quiet = true; song.pause(); track("music_off"); }
+    });
     const show = () => {
       const on = !song.paused;
       btn.classList.toggle("on", on);
@@ -261,6 +269,7 @@
     function open() {
       if (opened) return;
       opened = true;
+      track("begin");
       playSong(); creak();                                 // inside the tap itself, so the browser lets them play
       gate.classList.add("opening");
       if (reduce || !gate.animate) {                       // less motion: the doors simply fade away
@@ -295,6 +304,7 @@
       root.classList.remove("gated");
       behind.forEach(el => { el.inert = false; });
       dispatchEvent(new Event("invite:open"));             // js/entrance.js starts the scene and the smooth wheel
+      track("opened");
     }
     function gone() { reveal(); gate.remove(); }
     gate.addEventListener("click", open);
