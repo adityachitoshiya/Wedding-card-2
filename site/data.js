@@ -1,5 +1,6 @@
 // All invite text lives here. A new client = change this file only.
-// Empty strings are details we still need from the family; with draft:true they show as yellow chips.
+// Empty strings are details we still need from the family; with draft:true they show as yellow chips, and the
+// whole page carries a "Preview only" tag and a PREVIEW watermark. draft:false (for guests) removes all of them.
 window.INVITE = {
   draft: true,
 

@@ -45,6 +45,16 @@
 
   function chip(text) { const s = document.createElement("span"); s.className = "todo"; s.textContent = text; return s; }
 
+  // While data.js says draft:true, the whole page carries a "Preview only" tag and a faint PREVIEW watermark, over
+  // everything (doors and 3D scene too), so nobody takes a test copy for the final invitation. Taps go through them.
+  // draft:false removes both. (The WhatsApp link card, img/og.jpg, stays clean: WhatsApp keeps a card for a long time,
+  // and guests should never see "preview" on it.)
+  if (D.draft) {
+    const wm = document.createElement("div"); wm.className = "draft-mark"; wm.setAttribute("aria-hidden", "true");
+    const tag = document.createElement("div"); tag.className = "draft-tag"; tag.textContent = "Preview only · for testing";
+    document.body.append(wm, tag);
+  }
+
   $$("[data-f]").forEach(el => {
     const v = get(el.dataset.f);
     el.textContent = v || "";
