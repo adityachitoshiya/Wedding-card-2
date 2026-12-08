@@ -283,10 +283,10 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 .card .dress { font-style: italic; font-size: 18px; color: #2a3560; margin-top: 6px; }
 /* Add to calendar: a small gold pill at the foot of each card, a full finger's height to tap */
 .cal-add { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 40px; padding: 0 16px;
-  border: 1px solid rgba(168, 120, 42, .55); border-radius: 999px; color: var(--gold-d); text-decoration: none;
+  border: 1px solid rgba(168, 120, 42, .75); border-radius: 999px; color: #7d5718; text-decoration: none;   /* darker gold: readable at 12px */
   font-family: var(--caps); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
   -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s; }
-.cal-add:hover, .cal-add:focus-visible { background: rgba(212, 166, 74, .14); color: #7d5718; }
+.cal-add:hover, .cal-add:focus-visible { background: rgba(212, 166, 74, .14); color: #5e4010; }
 .cal-add:active { background: rgba(212, 166, 74, .24); }
 .cal-ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 /* computers and tablets held sideways: each day's cards side by side, instead of one card per screen */
