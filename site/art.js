@@ -82,5 +82,9 @@
     return `<svg class="canopy-svg" viewBox="0 0 ${W} 120" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${strings}${back}${mid}${front}${knots}</svg>`;
   }
 
-  window.ART = { lanternDefs, icon, canopy };
+  // small calendar page with a plus, for "Add to calendar" on the event cards
+  const calIcon = `<svg class="cal-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>` +
+    `<path d="M3.5 10h17M8 3v4M16 3v4M12 12.8v5.4M9.3 15.5h5.4"/></svg>`;
+
+  window.ART = { lanternDefs, icon, canopy, calIcon };
 })();

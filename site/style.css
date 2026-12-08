@@ -248,6 +248,14 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 .band { margin: 34px -28px 26px; height: 46px; background: url(img/zari_band.webp) 50% 50% / auto 100% no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+/* countdown under the dates: "9 days to go" */
+.countdown { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 24px; }
+.countdown[hidden] { display: none; }
+.cd-n { font-family: var(--caps); font-weight: 600; font-size: 46px; line-height: 1; background: var(--foil);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cd-l { font-family: var(--caps); font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-l); }
+.cd-n:empty { display: none; }
+.cd-n:empty + .cd-l { font-size: 15px; }
 .elephant-pair { display: flex; justify-content: space-between; align-items: flex-end; margin: 34px -10px 0; }
 .elephant-pair img { width: 44%; height: auto; }
 .elephant-pair .ep-l { transform: scaleX(-1); }
@@ -272,6 +280,15 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 .card .time { font-size: 21px; margin-top: 6px; color: #2a3560; }
 .card .note { font-style: italic; font-size: 17px; color: #5c6585; margin-top: 2px; }
 .card .venue-mini { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-d); margin-top: 12px; font-family: var(--caps); }
+.card .dress { font-style: italic; font-size: 18px; color: #2a3560; margin-top: 6px; }
+/* Add to calendar: a small gold pill at the foot of each card, a full finger's height to tap */
+.cal-add { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 40px; padding: 0 16px;
+  border: 1px solid rgba(168, 120, 42, .55); border-radius: 999px; color: var(--gold-d); text-decoration: none;
+  font-family: var(--caps); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s; }
+.cal-add:hover, .cal-add:focus-visible { background: rgba(212, 166, 74, .14); color: #7d5718; }
+.cal-add:active { background: rgba(212, 166, 74, .24); }
+.cal-ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 /* computers and tablets held sideways: each day's cards side by side, instead of one card per screen */
 @media (min-width: 900px) {
   .days { max-width: 1180px; }
@@ -321,6 +338,10 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 /* starts see-through, so the RSVP section's velvet runs on and darkens into the night sky: no edge between them */
 .night-sky { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 22, 51, 0) 0%, #050d24 18%, var(--night) 55%, var(--night-2) 100%); }
 .close-text { z-index: 3; }
+/* a soft night-blue glow behind the closing words: lanterns drifting behind them fade instead of covering the names */
+.close-text::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(760px, 125%); height: 135%;
+  transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 13, 36, .8), rgba(5, 13, 36, .5) 58%, rgba(5, 13, 36, 0)); }
 .close-text .lead { color: var(--ivory-2); margin-top: 22px; }
 .mono { font-family: var(--caps); font-size: 22px; letter-spacing: .2em; margin-top: 30px; }
 /* the lit palace at night (Aditya's art) sits BELOW the closing words, its own sky melting into ours. It is at least

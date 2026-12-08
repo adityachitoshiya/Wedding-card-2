@@ -17,11 +17,15 @@ python3 -m http.server 5173 --directory site
 
 then open http://localhost:5173
 
-## Rebuild the 3D entrance
+## Rebuild the 3D entrance and the calendar files
 
 ```bash
 cd build && npm ci && npm run build
 ```
+
+The build also writes `site/cal/<event>.ics` (one per event, for "Add to calendar" on iPhones and Macs) from the days
+and times in `site/data.js`; `site/when.js` works the times out for the calendar files, the Google Calendar links and
+the countdown. After changing an event's time, run the build (Render runs it on every push anyway).
 
 ## Online
 

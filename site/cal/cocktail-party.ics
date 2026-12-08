@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cocktail-party-20261217T143000Z@invite
+DTSTAMP:20261217T143000Z
+DTSTART:20261217T143000Z
+DTEND:20261217T183000Z
+SUMMARY:Cocktail Party · Muskan & Yogesh
+LOCATION:Wildrose Resort\, Pushkar\, Rajasthan
+DESCRIPTION:Muskan & Yogesh's wedding celebrations. Invitation: https://wed
+ ding-card-2-de51.onrender.com/
+URL:https://wedding-card-2-de51.onrender.com/
+END:VEVENT
+END:VCALENDAR

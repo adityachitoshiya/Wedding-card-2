@@ -1,9 +1,9 @@
 {
   "name": "muskan-yogesh-invite-build",
   "private": true,
-  "description": "Bundles the 3D royal entrance (three + gsap) into site/js/entrance.js",
+  "description": "Bundles the 3D royal entrance (three + gsap) into site/js/entrance.js and writes the calendar files in site/cal/",
   "scripts": {
-    "build": "esbuild src/entrance.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../site/js/entrance.js"
+    "build": "esbuild src/entrance.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../site/js/entrance.js && node cal.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",

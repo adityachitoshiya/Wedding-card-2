@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:engagement-20261217T100000Z@invite
+DTSTAMP:20261217T100000Z
+DTSTART:20261217T100000Z
+DTEND:20261217T133000Z
+SUMMARY:Engagement · Muskan & Yogesh
+LOCATION:Wildrose Resort\, Pushkar\, Rajasthan
+DESCRIPTION:Muskan & Yogesh's wedding celebrations. Invitation: https://wed
+ ding-card-2-de51.onrender.com/
+URL:https://wedding-card-2-de51.onrender.com/
+END:VEVENT
+END:VCALENDAR

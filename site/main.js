@@ -75,6 +75,29 @@
   $(".elephant-pair").append(elephant("", "ep-l"), elephant("", "ep-r"));
 
   // ---------- events ----------
+  // "Add to calendar" on each card: iPhones, iPads and Macs open the event's file (site/cal/, made by build/cal.mjs)
+  // straight into Calendar; other phones and computers get Google Calendar with the event filled in.
+  const when = window.inviteWhen ? window.inviteWhen(D) : [];
+  const couple = `${D.bride.first} & ${D.groom.first}`;
+  const pageLink = ($('meta[property="og:url"]') || {}).content || location.origin + "/";
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  const gStamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const calLink = w => {
+    const a = document.createElement("a"); a.className = "cal-add";
+    if (apple) a.href = "cal/" + w.slug + ".ics";
+    else {
+      a.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+        action: "TEMPLATE", text: `${w.ev.name} · ${couple}`, dates: gStamp(w.start) + "/" + gStamp(w.end || w.start),
+        location: [D.venue.name, D.venue.city].filter(Boolean).join(", "),
+        details: `${couple}'s wedding celebrations. Invitation: ${pageLink}`, ctz: "Asia/Kolkata"
+      });
+      a.target = "_blank"; a.rel = "noopener";
+    }
+    a.innerHTML = A.calIcon;                               // our own constant SVG
+    a.append("Add to calendar");
+    return a;
+  };
+
   const daysEl = $(".days");
   D.days.forEach(day => {
     const head = document.createElement("div");
@@ -102,11 +125,32 @@
       const t = document.createElement("p"); t.className = "time"; t.textContent = ev.time;
       card.append(h, t);
       if (ev.note) { const n = document.createElement("p"); n.className = "note"; n.textContent = ev.note; card.append(n); }
+      if (ev.dress || D.draft) {                            // dress code / colour for the event, from data.js
+        const dr = document.createElement("p"); dr.className = "dress";
+        if (ev.dress) dr.textContent = "Dress code: " + ev.dress; else dr.appendChild(chip("dress code ?"));
+        card.append(dr);
+      }
       const v = document.createElement("p"); v.className = "venue-mini"; v.textContent = D.venue.name;
       card.append(v);
+      const w = when.find(x => x.ev === ev);
+      if (w) card.append(calLink(w));
       cards.appendChild(card);
     });
   });
+
+  // ---------- countdown, under the dates in the invitation (India dates) ----------
+  const cd = $(".countdown");
+  if (cd && when.length) {
+    const indiaDay = t => Math.floor((t + 330 * 6e4) / 864e5);           // whole days, counted in India time
+    const n = indiaDay(when[0].start.getTime()) - indiaDay(Date.now());
+    const last = when[when.length - 1], over = (last.end || last.start).getTime() + 6 * 36e5;
+    const num = document.createElement("span"), lbl = document.createElement("span");
+    num.className = "cd-n"; lbl.className = "cd-l";
+    if (n > 1) { num.textContent = n; lbl.textContent = "days to go"; }
+    else if (n === 1) lbl.textContent = "Begins tomorrow";
+    else if (Date.now() < over) lbl.textContent = "The celebrations have begun";
+    if (lbl.textContent) { cd.append(num, lbl); cd.hidden = false; } else cd.remove();
+  } else if (cd) cd.remove();
 
   // ---------- links ----------
   $("#mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.venue.mapQuery);

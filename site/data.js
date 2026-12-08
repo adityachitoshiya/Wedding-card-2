@@ -25,15 +25,18 @@ window.INVITE = {
   },
 
   // art = a painting for the event card (img/); events without one show the drawn icon
+  // dress = dress code or colour for the event, shown on its card (e.g. "Yellow & white"); still needed from the
+  // family. While draft:true an empty one shows a chip; with draft:false an empty one shows nothing.
+  // The "Add to calendar" links and the countdown come from these days and times (when.js, build/cal.mjs).
   days: [
     { day: 17, label: "Day One", events: [
-      { name: "Engagement",     time: "3:30 PM – 7:00 PM",  icon: "rings",    art: "img/event_engagement.webp" },
-      { name: "Cocktail Party", time: "8:00 PM – 12:00 AM", icon: "cocktail", art: "img/event_cocktail.webp" }
+      { name: "Engagement",     time: "3:30 PM – 7:00 PM",  icon: "rings",    art: "img/event_engagement.webp", dress: "" },
+      { name: "Cocktail Party", time: "8:00 PM – 12:00 AM", icon: "cocktail", art: "img/event_cocktail.webp", dress: "" }
     ]},
     { day: 18, label: "Day Two", events: [
-      { name: "Carnival & Haldi", time: "11:00 AM – 3:00 PM", icon: "haldi", art: "img/event_haldi.webp" },
-      { name: "Varmala",          time: "8:30 PM",            icon: "varmala", art: "img/event_varmala.webp" },
-      { name: "Pheras",           time: "2:00 AM",            icon: "pheras",  art: "img/event_pheras.webp",
+      { name: "Carnival & Haldi", time: "11:00 AM – 3:00 PM", icon: "haldi", art: "img/event_haldi.webp", dress: "" },
+      { name: "Varmala",          time: "8:30 PM",            icon: "varmala", art: "img/event_varmala.webp", dress: "" },
+      { name: "Pheras",           time: "2:00 AM",            icon: "pheras",  art: "img/event_pheras.webp", dress: "",
         note: "late night" }       // confirm how to write: 18th night / 19th
     ]}
   ],

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:carnival-haldi-20261218T053000Z@invite
+DTSTAMP:20261218T053000Z
+DTSTART:20261218T053000Z
+DTEND:20261218T093000Z
+SUMMARY:Carnival & Haldi · Muskan & Yogesh
+LOCATION:Wildrose Resort\, Pushkar\, Rajasthan
+DESCRIPTION:Muskan & Yogesh's wedding celebrations. Invitation: https://wed
+ ding-card-2-de51.onrender.com/
+URL:https://wedding-card-2-de51.onrender.com/
+END:VEVENT
+END:VCALENDAR

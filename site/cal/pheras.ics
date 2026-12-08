@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pheras-20261218T203000Z@invite
+DTSTAMP:20261218T203000Z
+DTSTART:20261218T203000Z
+SUMMARY:Pheras · Muskan & Yogesh
+LOCATION:Wildrose Resort\, Pushkar\, Rajasthan
+DESCRIPTION:Muskan & Yogesh's wedding celebrations. Invitation: https://wed
+ ding-card-2-de51.onrender.com/
+URL:https://wedding-card-2-de51.onrender.com/
+END:VEVENT
+END:VCALENDAR
