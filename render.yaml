@@ -3,7 +3,7 @@
 services:
   - type: web
     runtime: static
-    name: muyo-shaadi   # MuYo = Muskan + Yogesh; the link becomes muyo-shaadi.onrender.com
+    name: muyo-shaadi   # MuYo = Muskan + Yogesh. A new site; the live one (wedding-card-2-de51) was made in the dashboard
     branch: main
     autoDeployTrigger: commit
     # --include=dev: esbuild is a dev dependency, keep it even if the build runs with NODE_ENV=production

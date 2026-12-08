@@ -23,14 +23,18 @@ then open http://localhost:5173
 cd build && npm ci && npm run build
 ```
 
-## Put it online (Render, free static site)
+## Online
 
-`render.yaml` sets everything up: it rebuilds the 3D entrance and publishes only the `site/` folder.
+Live: **https://wedding-card-2-de51.onrender.com**, a free Render static site made in the dashboard (branch `main`,
+build command `cd build && npm ci --include=dev && npm run build`, publish directory `site`). Every push to `main`
+updates it.
 
-1. On render.com: New > Blueprint, connect this GitHub repo, branch `main`.
-2. Check the plan it shows (one static site, `muyo-shaadi`: MuYo = Muskan + Yogesh) and click Deploy Blueprint.
-3. The invite goes live at `https://muyo-shaadi.onrender.com` (or the name Render offers if that one is taken).
-   Every push to `main` updates it.
+Visits are counted in the Varaha Studio admin under the short name `muyo` (the tracker line at the end of
+`site/index.html`). Only visits on the live link above count: if the address ever changes, add the invitation
+there again with the new link.
+
+`render.yaml` is the same setup as a Render Blueprint (New > Blueprint), for making the site again from scratch;
+that makes a new address.
 
 Before sending the link to guests: fill the RSVP number in `site/data.js` and set `draft: false` there (with
 `draft: true` the missing details show as yellow chips).
