@@ -515,7 +515,7 @@ function entrance() {
     },
     scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + Math.max(1, sec.offsetHeight - 2 * stage.offsetHeight),
       scrub: lenis ? .5 : .8, invalidateOnRefresh: true } });
-  tl.to(cue, { opacity: 0, duration: .4 }, 0)
+  tl.to(cue, { opacity: 0, duration: .25 }, 0)              // the scroll hint goes at the first scroll, back at the top
     .to(hero, { opacity: 0, y: -60, duration: 1.4 }, .3)
     .to(st, { curtain: 1, duration: 2, ease: "power2.inOut" }, .4)
     .to(st, { cy: 4.2, cz: 21, ty: 4.2, tz: 0, duration: 2.6 }, 0)

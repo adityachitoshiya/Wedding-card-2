@@ -57,9 +57,15 @@ html:not(.gated) .gate { pointer-events: none; }
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45)); }
 .gate-names i { font-family: var(--serif); font-weight: 400; margin: 0 .28em; }
 .gate-date { margin-top: 4px; font-style: italic; font-size: 18px; color: var(--ivory-2); }
-.gate-tap { font-family: var(--caps); font-size: 12px; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; color: var(--ivory); }
-.gate-tap span { display: inline-block; animation: gtap 2.4s ease-in-out infinite; }
-@keyframes gtap { 50% { opacity: .35; } }
+.gate-tap { display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-family: var(--caps); font-size: 12px; letter-spacing: .38em; text-transform: uppercase; color: var(--ivory); }
+/* hand icons (our own line drawing): one taps beside "Tap here to open", one swipes up on the first view */
+.hand { overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hand-tap { width: 24px; height: 29px; color: var(--gold-l); }
+.hand-tap .h { transform-box: fill-box; transform-origin: 50% 100%; animation: htap 1.8s ease-in-out infinite; }
+.hand-tap .ring { stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: hring 1.8s ease-out infinite; }
+@keyframes htap { 0%, 100% { transform: none; } 22% { transform: translateY(-3px); } 40% { transform: translateY(2px) scale(.94); } 55% { transform: none; } }
+@keyframes hring { 0%, 38% { opacity: 0; transform: scale(.3); } 44% { opacity: .9; } 85%, 100% { opacity: 0; transform: scale(1.7); } }
 
 /* the doors: about two thirds of a phone's width, smaller on short screens; 3D seen from 800px away */
 .gate-card { --cw: min(62vw, 290px); --cw: min(62vw, 290px, 38svh); --seal: calc(var(--cw) * .27);
@@ -183,9 +189,11 @@ html.no-3d .ent-step, html.still .ent-step, html.no-3d .ent-fade, html.still .en
 
 .ent-cue { position: absolute; z-index: 5; bottom: 7%; bottom: calc(100lvh - 100svh + 7svh); left: 0; right: 0; text-align: center;
   font-family: var(--caps); font-size: 11px; letter-spacing: .3em; color: var(--ivory); text-shadow: 0 1px 8px rgba(10,30,80,.8); }
-.ent-cue i { display: block; width: 10px; height: 10px; margin: 8px auto 0; border-right: 1.5px solid var(--ivory); border-bottom: 1.5px solid var(--ivory);
-  transform: rotate(45deg); animation: cue 1.6s ease-in-out infinite; }
-@keyframes cue { 50% { transform: translateY(6px) rotate(45deg); } }
+/* the swiping hand: fades as soon as the guest scrolls (js/entrance.js), and comes back if they return to the top */
+.ent-cue .hand-swipe { display: block; width: 30px; height: 45px; margin: 0 auto 8px; color: var(--gold-l);
+  filter: drop-shadow(0 1px 6px rgba(10, 30, 80, .9)); animation: hswipe 2.2s ease-in-out infinite; }
+@keyframes hswipe { 0% { transform: translateY(14px); opacity: 0; } 18% { transform: translateY(14px); opacity: 1; }
+  65% { transform: translateY(-6px); opacity: 1; } 85%, 100% { transform: translateY(-10px); opacity: 0; } }
 .ent-fade { position: absolute; z-index: 6; inset: 0; background: var(--night); opacity: 0; pointer-events: none; }  /* dims as the velvet comes */
 
 /* the velvet slides up over the last screen of the entrance; its top edge is feathered (the same velvet, fading in
@@ -358,7 +366,7 @@ html.motion .rv { opacity: 0; transform: translateY(26px); }
 .music .todo { position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; white-space: nowrap; font-size: 13px; }   /* draft: no song yet */
 
 @media (prefers-reduced-motion: reduce) {
-  .lantern, .lantern .sway, .wl-swing, .elephant-wrap img, .ent-cue i, .music::after, .music .eqw i,
-  .gc-float, .gc-ping, .gate-dust i, .gate-tap span { animation: none !important; }
+  .lantern, .lantern .sway, .wl-swing, .elephant-wrap img, .hand-swipe, .hand-tap .h, .hand-tap .ring, .music::after, .music .eqw i,
+  .gc-float, .gc-ping, .gate-dust i { animation: none !important; }
   .elephant-wrap { left: 6%; }
 }

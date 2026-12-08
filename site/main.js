@@ -224,7 +224,7 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const behind = [...document.body.children].filter(el => el !== gate && el.tagName !== "SCRIPT");
     behind.forEach(el => { el.inert = true; });            // nothing behind the doors can be tabbed to
-    if (matchMedia("(pointer: fine)").matches) $(".gate-tap span", gate).textContent = "Click to open";
+    if (matchMedia("(pointer: fine)").matches) $(".gate-tap span", gate).textContent = "Click here to open";
 
     // the seal: the couple's initials in gold, cut down the middle where the doors meet (one half on each door).
     // Our own constant SVG; the two letters go in as text.
