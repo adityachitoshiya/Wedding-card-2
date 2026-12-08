@@ -22,6 +22,9 @@ event_haldi.webp,
 event_varmala.webp,
 event_pheras.webp       event card paintings
 palace_night.webp       closing night palace
+og.jpg                  link preview (WhatsApp etc.): palace_night.webp with the names in Cinzel and Cormorant
+                        Garamond (Google Fonts, OFL), build/tools/og_card.sh
+icon.png                tab and home-screen icon: a gold seal with M Y in Cinzel (OFL), build/tools/og_card.sh
 
 Drawn in code (no image file): marble forecourt with navy and gold inlay, navy carpet runner, fort walls, diyas,
 brass lamp stands, glows (build/src/entrance.js); sky lanterns, event icons, card canopy (art.js).

@@ -174,6 +174,9 @@ html.no-3d .ent-step, html.still .ent-step, html.no-3d .ent-fade, html.still .en
 .ent-step em { display: block; font-size: 21px; margin-top: 8px; color: var(--ivory-2); }
 @media (min-aspect-ratio: 1/1) {               /* wide screens: the gate fills the top, so the line sits on the carpet */
   .ent-step { top: auto; bottom: 8%; bottom: calc(100lvh - 100svh + 8svh); text-shadow: 0 2px 14px rgba(60,25,5,.85); }
+  /* the marble floor is pale: a soft dark glow behind the words keeps them readable */
+  .ent-step::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(820px, 92%); height: 190%;
+    transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(14, 12, 30, .72), rgba(14, 12, 30, .42) 55%, rgba(14, 12, 30, 0)); }
   .ent-hero { top: 7%; }
 }
 /* phones held sideways and other short screens: tighter hero so the names stay clear of the gate */
@@ -250,7 +253,7 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 .elephant-pair .ep-l { transform: scaleX(-1); }
 
 /* ---------- events ---------- */
-.events { padding: 40px 0 110px; }
+.events { padding: 40px 0 60px; }
 .events .sec-title { padding: 0 18px; }
 .days { max-width: 560px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
 .day-head { margin: 56px 0 22px; text-align: center; }
@@ -269,6 +272,12 @@ html.no-3d main.velvet::before, html.still main.velvet::before { display: none; 
 .card .time { font-size: 21px; margin-top: 6px; color: #2a3560; }
 .card .note { font-style: italic; font-size: 17px; color: #5c6585; margin-top: 2px; }
 .card .venue-mini { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-d); margin-top: 12px; font-family: var(--caps); }
+/* computers and tablets held sideways: each day's cards side by side, instead of one card per screen */
+@media (min-width: 900px) {
+  .days { max-width: 1180px; }
+  .day-cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 34px; }
+  .day-cards .card { flex: 0 1 340px; margin: 0 0 30px; }
+}
 
 /* ---------- venue ---------- */
 .venue { padding: 100px 0 0; overflow: hidden; }

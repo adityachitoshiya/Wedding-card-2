@@ -31,7 +31,8 @@ updates it.
 
 Visits are counted in the Varaha Studio admin under the short name `muyo` (the tracker line at the end of
 `site/index.html`). Only visits on the live link above count: if the address ever changes, add the invitation
-there again with the new link.
+there again with the new link, and change the two addresses in the link-preview lines at the top of
+`site/index.html` (`og:url`, `og:image`).
 
 `render.yaml` is the same setup as a Render Blueprint (New > Blueprint), for making the site again from scratch;
 that makes a new address.

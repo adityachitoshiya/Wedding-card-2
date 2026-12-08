@@ -65,8 +65,14 @@
   // blessing art named in data.js (our own file); none -> the empty <img> goes away
   $$("[data-art]").forEach(el => { const src = get(el.dataset.art); if (src) el.src = src; else el.remove(); });
   $(".peacock-wrap").appendChild(img("img/peacock_gold.webp", "Peacock and peahen on a branch, in gold", "", true));
-  $(".elephant-wrap").appendChild(img("img/elephant.webp", "Royal elephant", "", true));
-  $(".elephant-pair").append(img("img/elephant.webp", "", "ep-l", true), img("img/elephant.webp", "", "ep-r", true));
+  // the page's elephants are the 3D gate's picture, asked for the same way (address and crossOrigin), so it downloads
+  // once, and phones get the lighter copy here too
+  const elephant = (alt, cls) => {
+    const i = new Image(); i.loading = "lazy"; i.crossOrigin = "anonymous";
+    i.decoding = "async"; i.alt = alt; if (cls) i.className = cls; i.src = window.invitePic("elephant"); return i;
+  };
+  $(".elephant-wrap").appendChild(elephant("Royal elephant"));
+  $(".elephant-pair").append(elephant("", "ep-l"), elephant("", "ep-r"));
 
   // ---------- events ----------
   const daysEl = $(".days");
@@ -80,7 +86,8 @@
     date.textContent = ord(day.day) + (D.month ? " " + D.month : "");
     if (!D.month && D.draft) { date.append(" "); date.appendChild(chip("Month ?")); }
     head.append(lbl, date);
-    daysEl.appendChild(head);
+    const cards = document.createElement("div"); cards.className = "day-cards";   // a row per day on wide screens
+    daysEl.append(head, cards);
     day.events.forEach(ev => {
       const card = document.createElement("article");
       card.className = "card rv";
@@ -97,7 +104,7 @@
       if (ev.note) { const n = document.createElement("p"); n.className = "note"; n.textContent = ev.note; card.append(n); }
       const v = document.createElement("p"); v.className = "venue-mini"; v.textContent = D.venue.name;
       card.append(v);
-      daysEl.appendChild(card);
+      cards.appendChild(card);
     });
   });
 
