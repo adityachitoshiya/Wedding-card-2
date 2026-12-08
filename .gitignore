@@ -5,3 +5,7 @@ build/node_modules/
 # raw sources: big files, and some are not ours to share (Pinterest references, the film song, the sound effect)
 00 ASSETS/
 00 REFERENCE*/
+
+# working files the site does not use (kept on this computer only): image prompts and the asset tools
+ELEMENT PROMPTS.md
+build/tools/

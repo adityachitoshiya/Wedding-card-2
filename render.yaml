@@ -3,7 +3,7 @@
 services:
   - type: web
     runtime: static
-    name: muskan-yogesh-invite
+    name: muyo-shaadi   # MuYo = Muskan + Yogesh; the link becomes muyo-shaadi.onrender.com
     branch: main
     autoDeployTrigger: commit
     # --include=dev: esbuild is a dev dependency, keep it even if the build runs with NODE_ENV=production

@@ -12,7 +12,7 @@ Midnight navy, antique gold and ivory; built for phones first (5 to 7 inch scree
 ## Preview
 
 ```bash
-python3 -I build/tools/serve.py 5173
+python3 -m http.server 5173 --directory site
 ```
 
 then open http://localhost:5173
@@ -28,8 +28,8 @@ cd build && npm ci && npm run build
 `render.yaml` sets everything up: it rebuilds the 3D entrance and publishes only the `site/` folder.
 
 1. On render.com: New > Blueprint, connect this GitHub repo, branch `main`.
-2. Check the plan it shows (one static site, `muskan-yogesh-invite`) and click Deploy Blueprint.
-3. The invite goes live at `https://muskan-yogesh-invite.onrender.com` (or the name Render offers if that one is taken).
+2. Check the plan it shows (one static site, `muyo-shaadi`: MuYo = Muskan + Yogesh) and click Deploy Blueprint.
+3. The invite goes live at `https://muyo-shaadi.onrender.com` (or the name Render offers if that one is taken).
    Every push to `main` updates it.
 
 Before sending the link to guests: fill the RSVP number in `site/data.js` and set `draft: false` there (with
