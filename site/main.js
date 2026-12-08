@@ -17,7 +17,8 @@
   // still looking at the "Tap to open" doors, instead of after the 3D code has arrived: on a slow network the scene is
   // there seconds sooner. entrance.js then gets them from the browser's memory, not the network.
   const lightPics = !matchMedia("(pointer: fine)").matches;
-  window.invitePic = name => (lightPics && ["gate", "door", "toran", "skyline", "elephant"].includes(name) ? "img/m/" : "img/") + name + ".webp";
+  // (computers get a 2x sharpened courtyard, build/tools/court_hd.py; phones the plain one)
+  window.invitePic = name => (lightPics && ["gate", "door", "toran", "skyline", "elephant", "courtyard"].includes(name) ? "img/m/" : "img/") + name + ".webp";
   window.invitePic.early = ["sky", "skyline", "gate", "door", "toran", "elephant", "ref_curtain_l", "ref_curtain_r", "lantern"].map(n => {
     const i = new Image(); i.crossOrigin = "anonymous"; i.decoding = "async";    // same request as entrance.js makes
     i.src = window.invitePic(n); return i;

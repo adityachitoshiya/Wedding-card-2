@@ -10,7 +10,7 @@ sky.webp                dusk sky behind the 3D scene
 skyline.webp            distant palace skyline
 gate.webp               palace gate (doorway cut out)
 door.webp               carved door leaf (the left leaf is its mirror)
-courtyard.webp          courtyard seen through the gate
+courtyard.webp          courtyard seen through the gate (computers: 2x, sharpened, build/tools/court_hd.py)
 elephant.webp           royal elephant (studio floor turned into a soft shadow)
 toran.webp              marigold toran over the arch
 lantern.webp            sky lantern
@@ -91,4 +91,4 @@ file (and its line in data.js for the sounds): the page still works without it.
 
 ------------------------------------------------------------------
 img/m/  lighter copies of gate, door, toran, skyline and elephant (Aditya's art above) for phones,
-        made by build/tools/phone_tex.py.
+        made by build/tools/phone_tex.py; the plain 941 px courtyard by build/tools/court_hd.py.

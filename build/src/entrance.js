@@ -228,9 +228,10 @@ function spillTexture() {                                // warm light falling o
 function entrance() {
   const sec = $("#entrance"), cvs = $("#ent3d");
   if (!sec || !cvs) return;
-  // Resolution: up to 2x on computers, 1.75x on phones (sharper is invisible there, but costs a lot of GPU work).
-  // Sharp screens skip anti-aliasing: the edges here are painted cut-outs, which it doesn't smooth anyway.
-  let dpr = Math.min(devicePixelRatio || 1, fine ? 2 : 1.75);
+  // Resolution: the screen's full pixel density (up to 3x), so the scene is as sharp as the screen. A phone or computer
+  // that can't keep up steps down on its own (govern, below). Sharp screens skip anti-aliasing: the edges here are
+  // painted cut-outs, which it doesn't smooth anyway.
+  let dpr = Math.min(devicePixelRatio || 1, 3);
   let renderer;
   try { renderer = new WebGLRenderer({ canvas: cvs, antialias: dpr < 1.5, alpha: false, stencil: true, powerPreference: "high-performance" }); }
   catch (e) { root.classList.add("no-3d"); return; }
@@ -485,7 +486,7 @@ function entrance() {
     if (dpr <= 1 || ++gN <= 0) return;
     gT += dt;
     if (gN < 90) return;
-    if (gT / gN > 1 / 45) { dpr = Math.max(1, dpr - .25); renderer.setPixelRatio(dpr); fit(true); }
+    if (gT / gN > 1 / 45) { dpr = Math.max(1, dpr - (dpr > 2 ? .5 : .25)); renderer.setPixelRatio(dpr); fit(true); }   // big steps from 3x
     gN = -10; gT = 0;
   }
   // animate only while the scene can be seen: on screen, not yet under the velvet, the doors open, the tab in front
